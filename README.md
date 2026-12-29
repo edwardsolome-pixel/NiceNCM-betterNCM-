@@ -44,6 +44,7 @@ betterncm-legacy/release/NiceNCMLegacy-<version>.plugin
 ```
 
 详细构建说明见 [betterncm-legacy/README.md](betterncm-legacy/README.md)。
+同步上游、更新补丁、测试、安装和回滚的完整步骤见 [UPDATE_GUIDE.md](UPDATE_GUIDE.md)。
 
 ## 仓库内容
 
@@ -54,6 +55,7 @@ betterncm-legacy/release/NiceNCMLegacy-<version>.plugin
 | `native/`、`installer/`、`plugins/NiceNCM/`、`tools/` | 原 64 位 NiceNCM 的原生模块、安装器与构建工具 | 保留用于同步和对照，老版插件构建不依赖这些目录 |
 | `test/`、`docs/` | 原项目测试、开发文档与上游截图 | 保留用于回归与上游同步 |
 | `UPSTREAM_README.md` | 原 NiceNCM v1.2.0 使用说明 | 保留 |
+| `UPDATE_GUIDE.md` | 原作者更新后的同步、构建、安装与回滚手册 | 长期维护 |
 
 ## 上游同步说明
 
