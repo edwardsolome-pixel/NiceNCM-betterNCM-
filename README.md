@@ -4,6 +4,8 @@
 
 **v1.2.0** · Windows x64 · 适配网易云音乐 `3.1.44.205670`（CEF 91）
 
+**32 位老版本适配**：若使用 32 位网易云音乐 2.10.x 与 BetterNCM，请见 [betterncm-legacy](betterncm-legacy/README.md)，其中包含独立的 Apple Music / Spotify 适配源码与 0.4.5 插件包。
+
 [安装与切换](#安装与切换) · [播放与歌词](#播放与歌词) · [音乐库与评论](#音乐库与评论) · [听歌报告](#听歌报告) · [从源码构建](#从源码构建) · [开发指南](docs/development.md) · [更新日志](CHANGELOG.md)
 
 ![NiceNCM 深色首页，左侧是音乐库，右侧是快捷播放和推荐歌单](docs/screenshots/home.jpg)

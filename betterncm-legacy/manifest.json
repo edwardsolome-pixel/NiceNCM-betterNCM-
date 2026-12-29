@@ -1,0 +1,26 @@
+{
+  "manifest_version": 1,
+  "name": "NiceNCM Legacy",
+  "slug": "NiceNCMLegacy",
+  "version": "0.4.5",
+  "type": "extension",
+  "author": "NiceNCM Legacy contributors (based on Asumiv/NiceNCM)",
+  "author_links": [
+    "https://github.com/Asumiv/NiceNCM"
+  ],
+  "description": "Apple Music / Spotify 老版双主题 · 稳定启动、插件管理入口、歌词卡片、自定义 CSS、快捷键与原版迷你模式",
+  "requirements": [],
+  "loadAfter": [
+    "MaterialYouTheme",
+    "RefinedNowPlaying",
+    "RefinedNowPlayingNext"
+  ],
+  "betterncm_version": ">=1.0.0",
+  "injects": {
+    "Main": [
+      {
+        "file": "main.js"
+      }
+    ]
+  }
+}
