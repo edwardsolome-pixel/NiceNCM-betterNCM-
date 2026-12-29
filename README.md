@@ -7,12 +7,12 @@ NiceNCM Legacy 是一款适用于 **32 位网易云音乐 2.10.x** 的 **BetterN
 - Windows 11
 - 网易云音乐 2.10.13.202675，32 位
 - BetterNCM 1.0 或更高版本
-- NiceNCM Legacy 0.4.6
+- NiceNCM Legacy 0.4.7
 
 ## 直接安装
 
 1. 退出网易云音乐。
-2. 下载 [NiceNCMLegacy-0.4.6.plugin](https://github.com/edwardsolome-pixel/NiceNCM-betterNCM-/raw/main/betterncm-legacy/release/NiceNCMLegacy-0.4.6.plugin)。
+2. 下载 [NiceNCMLegacy-0.4.7.plugin](https://github.com/edwardsolome-pixel/NiceNCM-betterNCM-/raw/main/betterncm-legacy/release/NiceNCMLegacy-0.4.7.plugin)。
 3. 把插件包复制到 `C:\betterncm\plugins`。
 4. 重新启动网易云音乐，在 BetterNCM 插件管理中启用并配置 **NiceNCM Legacy**。
 

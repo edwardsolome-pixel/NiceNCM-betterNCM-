@@ -718,6 +718,12 @@
     host.dataset.nicencmTheme = next;
     host.style.cssText = "position:fixed;inset:0;z-index:" + THEME_LAYER + ";display:block;";
     const root = host.attachShadow({mode: "open"});
+    // CloudMusic sees the shadow host as a div and cancels Backspace on document.
+    root.addEventListener("keydown", event => {
+      if (event.key === "Backspace" && event.target.matches('input[type="search"]')) {
+        event.stopPropagation();
+      }
+    });
     root.innerHTML = '<div id="nicencm-legacy-mount-error" role="alert" hidden ' +
       'style="position:fixed;left:16px;right:16px;bottom:16px;z-index:99;padding:12px;border-radius:10px;' +
       'background:#8b1e2d;color:white;font:13px Microsoft YaHei UI,sans-serif"></div>';
