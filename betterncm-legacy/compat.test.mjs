@@ -55,3 +55,18 @@ test("recommended playlist bridge keeps enough cards for a two-row home grid", (
   assert.equal(items[0].creator.nickname, "根据你的口味推荐");
   assert.match(items[0].coverImgUrl, /param=640y640/);
 });
+
+test("home refresh cycles distinct recommendations from an identical response and cached page", () => {
+  const {recommendationPage} = loadPlatform();
+  const pool = Array.from({length: 45}, (_, i) => ({id: i + 1}));
+  const cached = pool.slice(0, 15).map(({id}) => ({id: String(id)}));
+  const second = recommendationPage(pool, cached);
+  const third = recommendationPage(pool, second);
+  assert.deepEqual([...second, ...third], pool.slice(15));
+  assert.deepEqual([...recommendationPage(pool, third)], pool.slice(0, 15));
+  const short = pool.slice(0, 17);
+  const next = recommendationPage([...short, short[16]], cached);
+  assert.equal(new Set(next.map(item => item.id)).size, 15);
+  assert.deepEqual([...next.slice(0, 2)], short.slice(15));
+  assert.deepEqual([...recommendationPage(pool, [])], pool.slice(0, 15));
+});

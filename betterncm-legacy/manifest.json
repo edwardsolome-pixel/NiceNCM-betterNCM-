@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "name": "NiceNCM Legacy",
   "slug": "NiceNCMLegacy",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "type": "extension",
   "author": "NiceNCM Legacy contributors (based on Asumiv/NiceNCM)",
   "author_links": [

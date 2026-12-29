@@ -8,6 +8,12 @@ export function applyThemePatches(file, source) {
   if (file === "src/sdk/library.js") {
     source = replaceOnce(
       source,
+      'if (name === "recommended") items = await sdk.recommendations.getRecommendedPlaylists();',
+      'if (name === "recommended") items = await sdk.recommendations.getRecommendedPlaylists(previous.items);',
+      "Library recommendation page cursor"
+    );
+    source = replaceOnce(
+      source,
       `        if (Array.isArray(value?.items)) patch[name] = { ...page(), key: name, loaded: true, items: value.items,
           offset: value.offset ?? value.items.length, more: !!value.more };`,
       `        if (Array.isArray(value?.items)) patch[name] = { ...page(), key: name,
@@ -238,6 +244,93 @@ export function applyThemePatches(file, source) {
     libraryViews.drawHomeRecent();
     shellReleases.push(catalog.subscribe(renderLibrary), music.lyrics.subscribe(lyrics.render), music.onError(playerBar.playbackError));`,
       "Spotify initial home recent draw"
+    );
+  }
+
+  if (file === "themes/Spotify/window-shell.js") {
+    source = replaceOnce(
+      source,
+      `    bumpPlayVersion, nextTrack
+  }) {`,
+      `    bumpPlayVersion, nextTrack, refresh
+  }) {`,
+      "Spotify window shell refresh callback"
+    );
+    source = replaceOnce(
+      source,
+      `    root.addEventListener("keydown", themeShortcut, true);
+    $("#refresh").onclick = () => navigate(() => root.location.reload());`,
+      `    root.addEventListener("keydown", themeShortcut, true);
+    async function refreshInterface() {
+      if (leaving || state.disposed || $("#refresh").disabled) return;
+      const button = $("#refresh"), status = $("#shell-status");
+      button.disabled = true;
+      status.textContent = "正在刷新…";
+      report("");
+      try {
+        await refresh();
+        if (state.disposed) return;
+        status.textContent = "已刷新";
+        root.setTimeout(() => {
+          if (!state.disposed && status.textContent === "已刷新") status.textContent = "";
+        }, 1600);
+      } catch (error) {
+        if (state.disposed) return;
+        status.textContent = "";
+        namespace._postDiagnostic?.("frontend.refresh", error);
+        report("刷新界面失败，请重试。", true, refreshInterface);
+      } finally {
+        if (!state.disposed) button.disabled = false;
+      }
+    }
+    $("#refresh").onclick = refreshInterface;`,
+      "Spotify in-theme refresh without reloading the client"
+    );
+  }
+
+  if (file === "themes/Spotify/theme.js") {
+    source = replaceOnce(
+      source,
+      `    windowShell = spotify.mountWindowShell({
+      shadow, $, options, music, player, state, report,
+      playbackError: playerBar.playbackError,
+      bumpPlayVersion: playerBar.bumpPlayVersion,
+      nextTrack: playerBar.nextTrack
+    });`,
+      `    windowShell = spotify.mountWindowShell({
+      shadow, $, options, music, player, state, report,
+      playbackError: playerBar.playbackError,
+      bumpPlayVersion: playerBar.bumpPlayVersion,
+      nextTrack: playerBar.nextTrack,
+      refresh: refreshCurrentView
+    });`,
+      "Spotify refresh callback wiring"
+    );
+    source = replaceOnce(
+      source,
+      `    async function refreshData(action) {
+      await catalog.refresh();
+      if (!state.disposed) await action();
+    }`,
+      `    async function refreshData(action) {
+      await catalog.refresh();
+      if (!state.disposed) await action();
+    }
+
+    async function refreshCurrentView() {
+      const current = catalog.getState();
+      const tasks = [loadHomePlaylists()];
+      if (current.verified) tasks.push(loadLibrary());
+      if (current.verified && state.view === "liked") tasks.push(loadLiked());
+      if (current.verified && state.view === "playlist") tasks.push(loadPlaylist(state.playlistId));
+      if (current.verified && state.view === "cloud") tasks.push(catalog.load("cloud"));
+      if (state.view !== "recommended" && recommendationModes[state.view]) tasks.push(loadRecommendation(state.view));
+      await Promise.all(tasks);
+      if (state.disposed) return;
+      if (model.recommended.error) throw model.recommended.error;
+      libraryViews.drawHomeRecent();
+    }`,
+      "Spotify current view refresh"
     );
   }
 

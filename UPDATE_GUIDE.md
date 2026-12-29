@@ -22,7 +22,7 @@ E:\Vibe Coding项目\NiceNCM(fork)
 - `native/`、`installer/`、`plugins/NiceNCM/`、`tools/`、`test/`、`docs/`：原 64 位 NiceNCM 的源码与文档，保留用于同步和对照。
 - `UPSTREAM_README.md`：原 64 位 NiceNCM 的完整说明。
 
-当前兼容版本为 `0.4.5`，构建基线是 NiceNCM v1.2.0 之后的 `c6b7dc4`。上游后来拆分了 Apple Music 模块并加入 YouTube Music 等内容，因此不能直接把最新上游合并后发布。
+当前兼容版本为 `0.4.6`，构建基线是 NiceNCM v1.2.0 之后的 `c6b7dc4`。上游后来拆分了 Apple Music 模块并加入 YouTube Music 等内容，因此不能直接把最新上游合并后发布。
 
 ## 日常安装与使用
 
@@ -30,7 +30,7 @@ E:\Vibe Coding项目\NiceNCM(fork)
 2. 选好要安装的插件包。以当前版本为例：
 
 ```text
-E:\Vibe Coding项目\NiceNCM(fork)\betterncm-legacy\release\NiceNCMLegacy-0.4.5.plugin
+E:\Vibe Coding项目\NiceNCM(fork)\betterncm-legacy\release\NiceNCMLegacy-0.4.6.plugin
 ```
 
 3. 把插件包复制到以下目录，确保目录中只保留一个版本的 NiceNCM Legacy：

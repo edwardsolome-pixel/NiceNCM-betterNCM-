@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import {applyThemePatches} from "./theme-patches.mjs";
 
 const cacheSource = fs.readFileSync(new URL("./idb-cache.js", import.meta.url), "utf8");
 const shortcutSource = fs.readFileSync(new URL("./shortcuts.js", import.meta.url), "utf8");
@@ -91,4 +92,18 @@ test("application shortcuts persist, detect conflicts and stop matching while re
   assert.equal(shortcuts.get("prevTrack").code, "ArrowLeft");
   shortcuts.resetAll();
   assert.equal(shortcuts.list().some(entry => entry.customized), false);
+});
+
+test("Spotify refresh stays inside the theme and forces fresh homepage data", () => {
+  const shellSource = fs.readFileSync(new URL("../themes/Spotify/window-shell.js", import.meta.url), "utf8");
+  const patchedShell = applyThemePatches("themes/Spotify/window-shell.js", shellSource);
+  assert.doesNotMatch(patchedShell, /root\.location\.reload\s*\(/);
+  assert.match(patchedShell, /async function refreshInterface\s*\(/);
+  assert.match(patchedShell, /\$\("#refresh"\)\.onclick = refreshInterface/);
+
+  const themeSource = fs.readFileSync(new URL("../themes/Spotify/theme.js", import.meta.url), "utf8");
+  const patchedTheme = applyThemePatches("themes/Spotify/theme.js", themeSource);
+  assert.match(patchedTheme, /refresh: refreshCurrentView/);
+  assert.match(patchedTheme, /async function refreshCurrentView\s*\(/);
+  assert.ok(patchedTheme.includes("const tasks = [loadHomePlaylists()];"));
 });

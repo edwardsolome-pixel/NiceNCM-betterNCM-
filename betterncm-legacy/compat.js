@@ -108,6 +108,17 @@ const createLegacyPlatform = (() => {
       .filter(item => item.id && item.name);
   }
 
+  const recommendationPageSize = 15;
+
+  // The legacy endpoint ignores offset. Continue after the displayed page,
+  // including a page restored from the current account's snapshot.
+  function recommendationPage(items, previous = []) {
+    const pool = [...new Map(items.map(item => [String(item.id), item])).values()];
+    const last = previous[previous.length - 1];
+    const start = last ? pool.findIndex(item => String(item.id) === String(last.id)) + 1 : 0;
+    return pool.slice(start).concat(pool.slice(0, start)).slice(0, recommendationPageSize);
+  }
+
   function activeIndex(lines, position) {
     if (!Array.isArray(lines) || !lines.length || !Number.isFinite(lines[0] && lines[0].time) ||
         !Number.isFinite(position)) return -1;
@@ -680,14 +691,14 @@ const createLegacyPlatform = (() => {
     };
 
     const recommendationApi = Object.assign({}, upstreamSdk.recommendations, {
-      async getRecommendedPlaylists() {
+      async getRecommendedPlaylists(previous) {
         try {
           const response = await ns._transport.request("/api/personalized/playlist", {
-            limit: 15,
+            limit: recommendationPageSize * 3,
             offset: 0
           });
           const items = normalizeRecommendedPlaylists(response);
-          if (items.length >= 6) return items;
+          if (items.length >= 6) return recommendationPage(items, previous);
         } catch (error) {
           console.warn("NiceNCM Legacy recommended playlist fallback", error);
         }
@@ -1090,5 +1101,5 @@ const createLegacyPlatform = (() => {
     return {ns, sdk, music, player, library, lyrics, start, dispose, poll};
   }
 
-  return {create, makeSong, normalizeCurrentLyrics, normalizeRecommendedPlaylists, normalizeUrl};
+  return {create, makeSong, normalizeCurrentLyrics, normalizeRecommendedPlaylists, normalizeUrl, recommendationPage};
 })();

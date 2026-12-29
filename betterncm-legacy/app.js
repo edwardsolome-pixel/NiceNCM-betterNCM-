@@ -837,6 +837,17 @@
         /^(?:INPUT|TEXTAREA|SELECT)$/.test(String(target.tagName || "")) ||
         target.isContentEditable
       );
+      const refreshKey = event.key === "F5" || (event.ctrlKey && event.code === "KeyR");
+      if (active && refreshKey && !event.altKey && !event.shiftKey && !event.metaKey && !editable &&
+          !isBetterNcmManagerOpen(betterNcmManager())) {
+        const button = active.root.querySelector(active.mode === "spotify" ? "#refresh" : "[data-refresh=recommended]");
+        if (button && button.getClientRects().length) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          button.click();
+          return;
+        }
+      }
       const toggle = shortcuts && typeof shortcuts.matches === "function"
         ? shortcuts.matches("toggleTheme", event)
         : (event.altKey && event.shiftKey && event.code === "KeyN");
