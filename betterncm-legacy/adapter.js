@@ -866,7 +866,8 @@ function createLegacyAdapter() {
       al: album,
       album: album,
       dt: durationMs,
-      duration: durationMs / 1000,
+      // CloudMusic 2.x and InfLink-rs expect the native track duration in milliseconds.
+      duration: durationMs,
       picUrl: snapshot.cover || song.picUrl || ""
     });
   }

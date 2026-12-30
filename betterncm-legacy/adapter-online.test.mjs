@@ -178,3 +178,21 @@ test("playing metadata prefers the original artwork over a small DOM thumbnail",
   assert.equal(snapshot.title, "清晰封面");
   assert.equal(snapshot.cover, "https://p1.music.126.net/cover.jpg?param=1200y1200");
 });
+
+test("SMTC gets milliseconds for playback and queued tracks while the UI reads seconds", () => {
+  const cached = [];
+  const queued = [];
+  const {adapter} = createAdapter({dc: {track: {
+    K(track) { cached.push(track.duration); },
+    Xn(tracks) { queued.push(...tracks); },
+    V() { return queued; }
+  }}});
+  const original = song(1, "Original");
+  assert.equal(adapter.play(original), true);
+  assert.equal(adapter.append([{id: 2, name: "Seconds", duration: 183.25}]), true);
+  assert.equal(adapter.append([{id: 3, name: "Milliseconds", duration: 192300}]), true);
+  assert.deepEqual(queued.map(track => track.duration), [180000, 183250, 192300]);
+  assert.deepEqual(cached, [180000, 183250, 192300]);
+  assert.deepEqual(Array.from(adapter.queue(), track => track.duration), [180, 183.25, 192.3]);
+  assert.equal(original.duration, undefined);
+});
